@@ -1,0 +1,5 @@
+Ce projet sera soumis au hackathon de lablab et ibm bob. 
+1. Ajoutez dans le dossier, un dossier .bob contenant les règles et les skills que bob devra consulter lors des générations des réponses
+2. Je veux utiliser un cloud AMD pour essayer les RAG, un LLM simple à la base.
+3. Implémentez une version que je puisse enrichier avec Ibm bob ensuite.
+4. Envisagez les façon de mesurer les performances du système, en déploiement réel
