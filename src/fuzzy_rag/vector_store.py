@@ -43,28 +43,46 @@ class VectorStore:
         self,
         host: Optional[str] = None,
         port: Optional[int] = None,
-        collection_name: Optional[str] = None
+        collection_name: Optional[str] = None,
+        mode: Optional[str] = None,
+        path: Optional[str] = None
     ):
         """
         Initialize vector store connection.
         
         Args:
-            host: Qdrant host (default from config)
-            port: Qdrant port (default from config)
+            host: Qdrant host (default from config, for client mode)
+            port: Qdrant port (default from config, for client mode)
             collection_name: Collection name (default from config)
+            mode: Connection mode: 'client' or 'embedded' (default from config)
+            path: Storage path for embedded mode (default from config)
         """
-        self.host = host or config.qdrant_host
-        self.port = port or config.qdrant_port
+        self.mode = mode or config.qdrant_mode
         self.collection_name = collection_name or config.collection_name
         
-        logger.info(f"Connecting to Qdrant at {self.host}:{self.port}")
-        
-        try:
-            self.client = QdrantClient(host=self.host, port=self.port)
-            logger.info("Successfully connected to Qdrant")
-        except Exception as e:
-            logger.error(f"Failed to connect to Qdrant: {e}")
-            raise
+        if self.mode == "embedded":
+            # Use embedded Qdrant (no separate server needed)
+            self.path = path or config.qdrant_path
+            logger.info(f"Using Qdrant in embedded mode at {self.path}")
+            
+            try:
+                self.client = QdrantClient(path=self.path)
+                logger.info("Successfully initialized embedded Qdrant")
+            except Exception as e:
+                logger.error(f"Failed to initialize embedded Qdrant: {e}")
+                raise
+        else:
+            # Use client mode (connect to Qdrant server)
+            self.host = host or config.qdrant_host
+            self.port = port or config.qdrant_port
+            logger.info(f"Connecting to Qdrant server at {self.host}:{self.port}")
+            
+            try:
+                self.client = QdrantClient(host=self.host, port=self.port)
+                logger.info("Successfully connected to Qdrant server")
+            except Exception as e:
+                logger.error(f"Failed to connect to Qdrant server: {e}")
+                raise
         
         # Get vector size from embedding generator
         embedding_gen = get_embedding_generator()

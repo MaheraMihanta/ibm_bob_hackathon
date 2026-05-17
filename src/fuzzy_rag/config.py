@@ -18,8 +18,10 @@ class FuzzyRAGConfig(BaseSettings):
     """Main configuration for Fuzzy RAG system."""
     
     # ========== Vector Store Settings ==========
-    qdrant_host: str = Field(default="localhost", description="Qdrant host")
-    qdrant_port: int = Field(default=6333, description="Qdrant port")
+    qdrant_mode: str = Field(default="client", description="Qdrant mode: 'client' or 'embedded'")
+    qdrant_host: str = Field(default="localhost", description="Qdrant host (for client mode)")
+    qdrant_port: int = Field(default=6333, description="Qdrant port (for client mode)")
+    qdrant_path: str = Field(default="./qdrant_storage", description="Qdrant storage path (for embedded mode)")
     collection_name: str = Field(default="fuzzy_rag_docs", description="Qdrant collection name")
     vector_size: int = Field(default=384, description="Embedding vector dimension")
     

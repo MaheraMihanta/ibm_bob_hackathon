@@ -1,0 +1,14 @@
+ValidationError: 2 validation errors for FuzzyRAGConfig qdrant_mode Extra inputs are not permitted [type=extra_forbidden, input_value='embedded', input_type=str] For further information visit https://errors.pydantic.dev/2.5/v/extra_forbidden qdrant_path Extra inputs are not permitted [type=extra_forbidden, input_value='./qdrant_storage', input_type=str] For further information visit https://errors.pydantic.dev/2.5/v/extra_forbidden
+Traceback:
+File "/shared-docker/ibm_bob_hackathon/.venv/lib/python3.10/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 534, in _run_script
+    exec(code, module.__dict__)
+File "/shared-docker/ibm_bob_hackathon/app.py", line 27, in <module>
+    from src.fuzzy_rag.config import config
+File "/shared-docker/ibm_bob_hackathon/src/fuzzy_rag/__init__.py", line 11, in <module>
+    from .config import config, FuzzyRAGConfig
+File "/shared-docker/ibm_bob_hackathon/src/fuzzy_rag/config.py", line 136, in <module>
+    config = FuzzyRAGConfig()
+File "/shared-docker/ibm_bob_hackathon/.venv/lib/python3.10/site-packages/pydantic_settings/main.py", line 71, in __init__
+    super().__init__(
+File "/shared-docker/ibm_bob_hackathon/.venv/lib/python3.10/site-packages/pydantic/main.py", line 164, in __init__
+    __pydantic_self__.__pydantic_validator__.validate_python(data, self_instance=__pydantic_self__)

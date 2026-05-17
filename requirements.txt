@@ -5,8 +5,9 @@ pydantic-settings==2.1.0
 
 # Vector store and embeddings
 qdrant-client==1.7.0
-sentence-transformers==2.2.2
+sentence-transformers==3.0.1
 torch==2.1.0
+transformers==4.36.0
 
 # Document processing
 pypdf==3.17.0
