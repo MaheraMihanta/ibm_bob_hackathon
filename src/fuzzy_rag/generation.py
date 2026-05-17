@@ -198,6 +198,62 @@ class OpenAICompatibleProvider(LLMProvider):
             raise
 
 
+class VLLMProvider(LLMProvider):
+    """vLLM provider for AMD MI300 GPU inference."""
+    
+    def __init__(self, model: str):
+        """
+        Initialize vLLM provider.
+        
+        Args:
+            model: Model name (e.g., "Qwen/Qwen3-4B-Instruct-2507")
+        """
+        try:
+            from vllm import LLM, SamplingParams
+            self.LLM = LLM
+            self.SamplingParams = SamplingParams
+        except ImportError:
+            logger.error("vLLM not installed. Install with: pip install vllm")
+            raise
+        
+        self.model_name = model
+        logger.info(f"Loading vLLM model: {model}")
+        self.llm = self.LLM(model=model)
+        logger.info(f"vLLM model loaded successfully")
+    
+    def generate(self, prompt: str, max_tokens: int, temperature: float) -> str:
+        """
+        Generate response using vLLM.
+        
+        Args:
+            prompt: Input prompt
+            max_tokens: Maximum tokens
+            temperature: Temperature
+        
+        Returns:
+            Generated response
+        """
+        try:
+            sampling_params = self.SamplingParams(
+                temperature=temperature,
+                max_tokens=max_tokens,
+                top_p=0.9,
+            )
+            
+            logger.debug(f"Generating with vLLM (max_tokens={max_tokens}, temp={temperature})")
+            outputs = self.llm.generate([prompt], sampling_params)
+            
+            # Extract generated text
+            generated_text = outputs[0].outputs[0].text
+            
+            logger.debug(f"Generated {len(generated_text)} characters")
+            return generated_text
+            
+        except Exception as e:
+            logger.error(f"vLLM generation failed: {e}")
+            raise
+
+
 class Generator:
     """
     Generator for RAG responses with fuzzy context.
@@ -214,6 +270,8 @@ class Generator:
             # Create provider based on config
             if config.llm_provider == "mock":
                 self.provider = MockLLMProvider()
+            elif config.llm_provider == "vllm":
+                self.provider = VLLMProvider(model=config.llm_model)
             elif config.llm_provider == "ollama":
                 self.provider = OllamaProvider(
                     base_url=config.llm_base_url,

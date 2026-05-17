@@ -18,7 +18,7 @@ class FuzzyRAGConfig(BaseSettings):
     """Main configuration for Fuzzy RAG system."""
     
     # ========== Vector Store Settings ==========
-    qdrant_mode: str = Field(default="client", description="Qdrant mode: 'client' or 'embedded'")
+    qdrant_mode: str = Field(default="embedded", description="Qdrant mode: 'client' or 'embedded'")
     qdrant_host: str = Field(default="localhost", description="Qdrant host (for client mode)")
     qdrant_port: int = Field(default=6333, description="Qdrant port (for client mode)")
     qdrant_path: str = Field(default="./qdrant_storage", description="Qdrant storage path (for embedded mode)")
@@ -78,9 +78,9 @@ class FuzzyRAGConfig(BaseSettings):
     complexity_complex_sentence_length: float = Field(default=30.0, description="Avg sentence length for 'complex'")
     
     # ========== LLM Settings ==========
-    llm_provider: Literal["mock", "ollama", "openai"] = Field(
+    llm_provider: Literal["mock", "vllm", "ollama", "openai"] = Field(
         default="mock",
-        description="LLM provider (mock for testing, ollama for local, openai for API)"
+        description="LLM provider (mock for testing, vllm for AMD GPU, ollama for local, openai for API)"
     )
     llm_model: str = Field(default="llama2:7b", description="LLM model name")
     llm_base_url: str = Field(default="http://localhost:11434", description="Ollama base URL")
